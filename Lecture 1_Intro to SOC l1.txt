@@ -1,0 +1,166 @@
+SOC works as a team
+Govt. assures that every enterprise should kept a SOC team
+SOC teams works 24*7, 7 days a week.
+SOC is a central nervous system of a org, the 1st line of defense.
+Dwell time simply means the total time attackers stays hidden in a network. The work of a SOC is to minimise the dwell time.
+
+SOC & NOC & IR :
+
+SOC : Security Operations Center
+NOC : Network Operations Center
+IR : Incident Responder
+
+A day as a SOC l1 : 
+
+alert Triage & reporting | analyze | filter false positives | Research
+
+Triage process : Alert > Analysis > Decision > action
+SOC heavily deals with - Phishing, Brute-force, Ransomware, Malware execution
+
+The role : Monitor & triage alerts | analyze & document | escalate or close
+
+Alert Triage | Decision making framework :
+Initial Assessment
+Log analysis
+Context Gathering
+Decision
+
+
+True Positive Indicators : 
+
+Connection to known malicious IP/domain
+Unusual time of activity (3AM access to finance data)
+Privilege escalation attempts
+Data exfiltration patterns (large uploads to cloud storage)
+Multiple failed logins followed by success
+
+Common False Positives :
+
+Automated system scans triggering port scan alerts
+Legitimate admin activity flagged as suspicious
+Poorly tuned SIEM rules with low thresholds
+Benign software triggering EDR heuristics
+Scheduled tasks appearing as unusual processes
+
+
+
+solutions and their example :
+
+solution	example	description
+SIEM
+System	Splunk ES, 
+Elastic	SIEM have solid alert management capabilities and are a perfect choice for most SOC teams
+EDR or
+NDR	MS Defender,
+CrowdStrike	While EDR and NDR provide their own alert dashboards, it is preferred to use SIEM or SOAR
+SOAR
+System	Splunk SOAR,
+Cortex SOAR	Bigger SOC teams can use SOAR to aggregate and centralise alerts from multiple solutions
+ITSM
+System	Jira,
+TheHive	Some teams may have a custom ticket management (ITSM) setup using a dedicated solution
+(The GIF above is taken from Trello, a simple tool that can be adapted to ITSM needs)
+
+
+SIEM :
+
+Security Information and Event Management system that is used to aggregate security information in the form of logs, alerts, artifacts and events into a centralized platform that would allow security analysts to perform near real-time analysis during security monitoring
+
+Splunk :
+
+Splunk is a platform for collecting, storing, and analysing machine data. It provides various tools for analysing data, including search, correlation, and visualisation. It is a powerful tool that organisations of all sizes can use to improve their IT operations and security posture.
+
+EDR :
+
+Endpoint detection and response (EDR) is a series of tools that monitor devices for activity that could indicate a threat.
+
+
+
+SOAR :
+
+SOAR stands for Security Orchestration, Automation, and Response. It is a solution that helps organisations to streamline and automate their security operations, including incident management, threat intelligence, and vulnerability response.
+
+ITSM :
+
+
+IT Service Management (ITSM) tools help track and automate incidents and change management processes. SOC teams can use ITSM tools like Jira or ServiceNow to manage security incidents or engineering projects.
+
+
+
+PICKING THE  RIGHT ALERT :
+
+Filter the alerts :
+
+Make sure you don't take the alert that other analysts have already reviewed, or that is already being investigated by one of your teammates. You should only take new, yet unseen and unresolved alerts.
+
+
+Sort by severity :
+
+Start with critical alerts, then high, medium, and finally low. This is because detection engineers design rules so that critical alerts are much more likely to be real, major threats and cause much more impact than medium or low ones.
+
+Critical > High > Medium > Low
+
+Sort by time :
+
+Start with the oldest alerts and end with the newest ones. The idea is that if both alerts are about two breaches, the hacker from the older breach is likely already dumping your data, while the "newcomer" has just started the discovery.
+
+
+
+FINAL EXAMPLE GIVEN ::
+
+
+https://static-labs.tryhackme.cloud/apps/socl1-alerttriage/  | TryHackMe SIEM dumy
+
+https://tryhackme-images.s3.amazonaws.com/user-uploads/678ecc92c80aa206339f0f23/room-content/678ecc92c80aa206339f0f23-1743433407845.svg  | https://tryhackme.com/room/socl1alerttriage | Flowchart
+
+
+
+INITIAL ACTION :
+
+The initial steps are designed to ensure that you take ownership of the assigned alert and avoid interfering with alerts being handled by other analysts, and confirm that you are fully prepared to proceed with the detailed investigation. You achieve it by first assigning the alert to yourself, moving it to In Progress, and then familiarising yourself with the alert details like its name, description, and key indicators.
+
+
+INVESTIGATION :
+
+This is the most complex step, requiring you to apply your technical knowledge and experience to understand the activity and properly analyse its legitimacy in SIEM or EDR logs. To support L1 analysts with this step, some teams develop Workbooks (also known as playbooks or runbooks) - instructions on how to investigate the specific category of alerts. If workbooks are not available, below are some key recommendations :
+
+1. Understand who is under threat, like the affected user, hostname, cloud, network, or website
+
+2. Note the action described in the alert, like whether it was a suspicious login, malware, or phishing
+
+3. Review surrounding events, looking for suspicious actions shortly after or before the alert
+
+4. Use threat intelligence platforms or other available resources to verify your thoughts
+
+
+
+FINAL ACTION :
+
+Your decisions here determine whether you found or missed the potential cyberattack. Some actions like Escalation or Commenting will be explained in the following rooms, so don't worry if they sound complex right now. First, decide if the alert you investigated is malicious (True Positive) or not (False Positive). Then, prepare your detailed comment explaining your analysis steps and verdict reasoning, return to the dashboard and move it to the Closed status.
+
+COMMUNICATION :
+
+Q) You need to escalate an urgent, critical alert, but L2 is unavailable and does not respond for 30 minutes.
+
+Ans: Ensure you know where to find emergency contacts. First, try to call L2, then L3, and finally your manager.
+
+
+Q) The alert about Slack/Teams account compromise requires you to validate the login with the affected user.
+
+Ans: Do not contact the user through the breached chat - use alternative contact methods like a phone call.
+
+Q) You receive an overwhelming number of alerts during a short period of time, some of which are critical.
+
+Ans: Prioritise the alerts according to the workflow, but inform your L2 on shift about the situation.
+
+
+Q) After a few days, you realise that you misclassified the alert and likely missed a malicious action.
+
+Ans: Immediately reach out to your L2 explaining your concerns. Threat actors can be silent for weeks before impact.
+
+
+Q) You can not complete the alert triage since the SIEM logs are not parsed correctly or are not searchable.
+
+Ans: Do not skip the alert - investigate what you can and report the issue to your L2 on shift or SOC engineer.
+
+

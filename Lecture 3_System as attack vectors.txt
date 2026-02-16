@@ -1,0 +1,214 @@
+SYSTEM AS ATTACK VECTORS :
+
+internal SOC model | External SOC model | Hybrid
+
+Managed Service provider(MSP) = normal IT portion
+Manage security Service Provider(MSSP) = security portion
+
+if not capable to hire a SOC team(mid-size) company, then => MSSP/MSP or, hire l1,l2,l3 and rest  by MSSP 
+
+MSSP/MSP is a service provider
+
+for mid level companies they lie on half-half on software and MSSPMSP service provider
+
+it is all about system along with users and data
+
+in case of system uses for -> gain initial access, move lately, maintain persistence, exfiltrate data, launch further attacks || then it is known as system as a attack vector 
+
+
+ATTACK BY HUMAN :
+
+
+ caused by human/employee themselves by Rubber Ducky | keylogger binded in legit software | clicking on sus links | opens any email or attached link | storing passwd in unsecure portals | trusting soon | using outdated  software
+
+
+SUPPLY CHAIN ATTACK : 
+  
+attacker attack the 3rd party platforms and push their virus, and the companies uses their service , got effected by the system update, attacker inject that through library -> SolarWind supply chain attack 
+
+
+Vulnerability :
+
+it is a weakness in a system, software, hardware, processor
+a vuln is a flaw or weakness in a system that can be exploited to compromise confidentiality, integrity and availability(CIA Triad)
+
+
+SOFTWARE VULNERABILITIES :
+ Zero-day vuln = a vuln which have no mitigation till now. unknown by vendors are used by hackers
+
+when a vuln made public, it gets assigned a Common Vuln Exposure(CVE)
+then attackers rushes for exploit and defender rushes for patch updates
+
+ex : 
+SQLi, XSS, command injection, Buffer Overflow
+
+SOC detection : 
+WAF alerts, Web Server logs, Unusual POST requests, EDR alerts on servers
+
+
+OS Vuln :
+
+windows, Linux, mac os kernels or service vuln
+eg:
+ privilege escalation bugs
+
+SOC detection :
+ sudden privilege changes, exploit behaviour in EDR, kernel driver loading alerts
+
+
+NETWORK VULN :
+
+eg:
+open port, weak protocols, unpatched routers/firewalls, exposed admin interface
+
+SOC detraction :
+IDS?IPS alerts, firewall logs, Excessive authentication failures
+ 
+
+Authentication & Authorization vuln :
+
+eg :
+Weak passwd, no MFA, Broken access control, PrivEsc
+
+SOC detection:
+IAN alerts, Access logs, Role change events
+
+
+Config Dependent Vuln :
+
+eg:
+Debug mode enable, defaults credentials, Excessive permissions
+
+SOC detection :
+Admin panel exposed, Default credentials unchanged, System takeover
+
+
+
+Misconfiguration vuln :
+
+it is not a bug, it is a system setup mistake, it is not fixed by pen testers
+
+
+
+cloud misconfig :
+
+for Amazon AWS -> Public s3 bucket
+Azure -> Open Azure blob storage
+Over permissive IAM roles
+Expossed  access keys
+
+
+SOC eg:
+s3 bucket public
+sensitive data indexed by serarch engines
+Data breach
+
+
+
+
+
+
+n/w misconfig :
+
+firewall allows all traffic
+internal services exposed externally
+no n/w segmentation
+
+SOC eg:
+internal DB port exposed
+external scan finds it
+DB accessed
+
+
+
+
+
+IDENTITY MISCONFIG :
+
+MFA disabled for admins
+excessive group memberships
+shared admin accounts
+
+SOC eg:
+compromised user
+user already has admin privilege
+no escalation needed
+
+
+END-POINT MISCONFIG :
+antivirus disabled
+local admin access
+USB allowed everywhere
+
+SOC eg:
+mal execute
+no EDR
+persistence established
+
+
+
+ENDPOINTS :
+
+eg:
+laptop, desktop, workstation, etc
+
+endpoint security: the policy that used to protect CIA triad
+
+How?
+attacker done by phishing, 
+drive-by download, 
+USB based malware
+exploiting malicious software
+
+Why?
+users have access
+Users click things
+often weakest security point
+
+
+SERVERS(Applicatio/DB/Files):
+
+TYPES: web servers, app servers, SB servers, file servers
+
+how?
+exploit log4j, 
+SQLi,
+ RCE vuln, 
+weak admin credentials, 
+exposed service
+
+Why?
+run critical apps
+store sensitive data
+often trusted internally
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,106 @@
+TTPs : [Tactics Techniques Procedure] -> tells why and how happened ?
+
+2. IOC : [Indicator Of Compromise] -> tells what happened ?
+
+3. SOC use TTPs for == 
+    detect attack even with IOC change
+    understand attacker intent
+    better analysing  
+
+
+TACTICS ::  WHY the attacker doin' somethin'
+
+for example --> 
+
+Persistence = stays in the system
+Lateral Movement = moving to the system
+Exfiltration  = stealing data
+Defence Evasion = avoiding AV/EDR
+
+
+
+TECHNIQUES ::  HOW the attacker achieves a tactic
+
+if a tactic is --> Credential Access; the techniques will be :
+keylogging / credential dumping / browser passwd theft / phishing for credentials
+
+
+PROCEDURES ::  attacker's exact implementation
+
+tools, commands, scripts
+
+
+
+IOC ::
+
+data indicators are comes from > logs, n/w traffic, endpoint activity, email headers, file systems, etc.
+
+
+
+IOC/Types ::
+
+Network based IOC : shows what happened inside the network
+Examples	                What SOC sees them
+malware ip add	                firewall log
+suspicious domain	        proxy log 
+c2 server communication	        DNS logs
+unusual port or protocol	IDS/IPS alerts
+
+
+
+
+Host/Endpoint based IOC : shows what happened inside the system
+Examples	        What SOC sees them
+suspicious processes  	EDR/XDR
+unexpected services	Windows Event logs
+registry change	        sysmon
+new scheduled tasks	Linux audit logs
+
+
+
+
+File based IOC : shows what happened inside the files
+Examples	        What SOC sees them
+file hash(MD5, SHA256)	AV/EDR
+file nae parameter	email security gateway
+file size anomalies	sandboxes
+
+
+
+ 
+Email based IOC : shows what happened inside the emails
+Examples	        What SOC sees them
+mal sender email	email security tools
+phishing subject line	MS Defender
+malware URLs	        Proofpoint/Mimecast
+header anomalies	user reports
+
+
+ALERT Triage :: separating real attacks(TP) from noise(FP), fast and accurately
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

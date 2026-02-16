@@ -1,0 +1,146 @@
+Cyber Kill Chain ::
+
+it's an attacker lifecycle.
+If even one step is disrupted from the cyber kill chain, the whole cycle fails. 
+The Cyber Kill Chain is a model/journey that explains how a hacker attack happens step by step.
+
+
+(1) Reconnaissance => gathering info
+research on company & employee (eg: use LinkedIn)
+find username or email 
+identify vuln
+
+attacker collects info
+attacker should know WWWH(Who Where Why How) | employee email, company domain, subdomain, LinkedIn profile
+Tools ---> Google dorks, WHOIS lookup, DNS enumeration, OSINT
+SOC view --> monitors excessive DNS query, tracks scanning behaviour, unusual OSINT based phishing pattern
+
+
+
+(2) Weaponization => craft the malicious payloads
+payload = process
+eg: Metasploit 
+create malwares for attack 
+
+attacker creates payload(what runs after exploit) & exploit(how vuln is abused)
+malware embedded in PDFs, USB, reverse PowerShell hide in word macro
+SOC view --> file hash analysis, malware sandboxing, detect known exploit signatures
+Malware Sandbox = A malware sandbox is a safe, isolated environment where you run a suspicious file to see what it does without risking your real system.
+
+
+
+
+(3) Delivery => delivery of the malware
+sending phishing email to the victim/employees, acting as higher authority(HR/TL/Manager/.../.../.../)
+emails with vuln attachment/links
+
+weapon delivered to victim via phishing email, malicious attachment, USB, compromised ads (HR receives a Resume.pdf.exe)
+SOC view --> email gateway filtering, URL reputation, attachment sandboxing
+
+
+
+(4) Exploitation => exploiting the vuln
+after successfully downloaded the malware to the victim's device the exploitation starts accordingly
+also possible through USB(RubberDucky)
+A macro is a small program inside a Word/Excel file that runs automatically to perform actions.
+Document + Macro enabled = allowing code execution
+
+the vuln triggered
+eg: user clicks malicious link, macro exfiltration, software buffer overflow
+no exploit = no compromise | SOC team try to break the chain here
+
+
+
+
+(5) Installation => installing backdoor
+if somehow defence of an org detect a compromise(c-o-m promise | if you don't get this, watch Stranger Things) they will try to mitigate and may succeed
+to reduce the lost connection, attacker will install a backdoor, so they can steal data, after mitigation.
+Persistence = Attacker wants access even after reboot, logout, or password change.
+exploit unpatched vuln
+
+malware installed persistence, with backdoor
+techniques --> registry run keys, scheduled tasks, startup folders, backdoor users
+SOC view --> EDR, registry monitoring, autorun analysis
+
+
+
+
+(6) Command & Control (C2) => remote control to the compromised system
+attacker also have a C2 server
+compromised system communicate with the C2 server(attacker)
+reverse shell = when the victim computer connects back to the attacker and gives them a command terminal.
+firewalls block incoming connections, but outgoing connections are usually allowed.
+Victim runs malicious code > Victim machine calls attacker server > Connection established > Attacker gets a terminal (cmd/bash) remotely
+
+compromised system talks to attacker server with Beaconing every 60 sec, DNS tunneling, HTTPS- based C2
+SOC view --> abnormal outbound traffic, beaconing patterns, known bad IP domains
+Beaconing = Beaconing is when an infected computer keeps “checking in” with the attacker’s server at regular time intervals.
+DNS tunneling = an infected computer secretly sends data to the hacker using DNS requests.
+HTTPS based C2 = malware talks to the attacker using normal encrypted web traffic (HTTPS) to receive commands.
+outbound/inbound traffic = there are outbound/inbound rules, traffic that goes from inside to outside of the network known as outbound(going outside) | you get the rest for inbound
+
+
+
+
+
+(7) Actions on Objectives => fulfil the objectives
+steal data, lateral movement
+Zero trust = network trusts once the attacker get into system, and keep doing lateral movements, that's why this concept occurs, where network has zero trust on every system, systems have to verify the network as legit for further activities.
+supply kill chain attack was a zero trust vulnerability
+
+attack final boss, the climax like data theft, ransomware deployment, lateral movement etc.
+
+Zero Trust ::
+
+A security model where no user or device is trusted by default and every access request must be verified continuously
+Defensive concept
+Assumes attackers already inside
+Continuous verification of users/devices
+Prevents lateral movement & reduces impact
+
+Zero Day ::
+
+A previously unknown software vulnerability that attackers exploit before the vendor releases a fix
+Offensive opportunity
+Exploits a bug nobody knows yet
+No patch exists at the time of attack
+Used for initial compromise or privilege escalation
+
+
+ALERT REPORTING ::
+
+must have the 5W's answers in the report
+Not documented = didn't happened at all
+its important cause --> creates audit trail, enable handover between shifts, supports IR
+bad reporting = bad analysis
+
+escalate if true ::
+
+confirmed malicious activity == malware execution
+privileged account involved == admin user
+critical asset affected == server/DC
+multiple alerts correlated ==phishing + execution
+data risk exists == possible exfiltration
+policy requires escalation == severity high or critical  
+
+
+COMMUNICATION ::
+
+analyst <-> analysist <-> IR team <-> IT/Admin <-> management <-> analyst ...
+
+Principals -->
+communication should be = clear, factual, no blame/panic/assumption
+
+Internal communication -->
+during shift handover, escalation, collab
+
+IT/Admin communication  -->
+used when needed
+
+Management communication -->
+they want impact + status
+
+Alert Detected > Alert triage > Alert reporting > Escalation > Communication > Action Taken
+
+
+
