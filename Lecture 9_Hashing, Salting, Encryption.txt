@@ -1,0 +1,100 @@
+Hashing : It is a one-way mathematical transformation of data into a fixed length string.
+
+it cannot reverse easily | deterministic
+if the input is same, the output also be the same always
+a small change in input will alter the hash value
+
+hash value of password123 != hash value of Password123
+Avalanche effect : a tiny change in the input (even 1 bit or 1 character) causes a huge, unpredictable change in the hash output
+
+MD5     Not secure       very weak
+SHA1    Not secure       broken
+SHA256  secure           strong
+SHA512  secure           strong
+bcrypt  Very Strong      Designed for passwords
+Argon2  Very Strong      Modern standard
+
+Salting : adding a random value (called a salt) to a password before hashing it.
+
+if more than one user use the same password, the hash value will be same, for every user, so an attacker can easily reverse brute-force or perform rainbow table attack to gain access.
+Salt stored in the application or authentication system (the company’s server)
+hash = H(passwd + salt) or H(salt + passwd) according to company server
+Hash used in passwords, irreversible, doesn't require keys(private/public), it's main purpose is INTEGRITY(CIA Triad)
+Encryption is reversable, doesn't used in passwords, needs keys(private/public), and main purpose is CONFIDENTIALITY(CIA Triad)
+
+
+During incident response:
+
+If database leaked, You must assess:
+ 
+ Was hashing used?
+ Was salting used?
+ Which algorithm?
+ Was it bcrypt or just MD5?
+
+If weak hashing → high risk of credential
+stuffing later.
+
+Real Attack Scenario
+
+1. Company stores passwords in MD5 without salt
+2. Database breached
+3. Attacker cracks hashes in minutes
+4. Users reuse same password on: Email, VPN, Banking
+5. Massive credential stuffing campaign begins
+
+SOC sees:
+ Login attempts from multiple IPs
+ Account takeovers
+ Impossible travel alerts
+
+Root cause?
+ Weak hashing practices
+
+
+Pepper : A pepper is another secret value added to a password before hashing, similar to a salt.
+Hash = H(password + salt + pepper).
+It stored in application server / Secret storage
+usually pepper is same for the whole system
+application server runs the actual backend logic of the application.
+
+
+Encryption : Encryption is the reversible process of converting readable data (plaintext) into unreadable data (ciphertext) using a key.
+
+Plaintext → Encryption Algorithm + Key → Ciphertext
+Ciphertext → Decryption Algorithm + Key → Plaintext
+
+Symmetric encryption : Symmetric encryption uses one single key for both encryption and decryption.Same key in, same key out.
+
+used in -> Wi-Fi, disk encryption, VPNs, encrypted files, etc.
+
+Problem with symmetric encryption is = you must share the secret key first.
+
+If an attacker intercepts the key during sharing...you are COOKED -> This problem known as key distribution problem.
+
+
+
+Asymmetric encryption : This method uses two keys(public & private), these keys are mathematically related.
+
+
+
+Public key can be shared with anyone, it basically used to encrypt data
+Private key must be kept secret, it basically used to decrypt data
+
+
+When you visit a website: Browser → Server
+1. Browser gets public key from server
+2. Browser encrypts session key
+3. Server decrypts using private key
+4. Secure communication begins
+
+This approach helps SOC analysts :
+investigate data breeches & encrypted traffic
+analyzing password dumps
+understand credential theft
+malware analysis
+
+if attacker steal :
+encrypted database -> harder to access
+hashed password -> may crack offline
+
