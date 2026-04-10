@@ -1,0 +1,209 @@
+Phishing :: it's an social engineering attack, where attacker exploit the human psychology
+•Attacker basically looking for, revealing  credentials
+•Clicking malicious links | downloading malwares
+•Installing remote access tools | transferring money
+
+
+Types 0f phishing with SOC detections ::
+
+1.Email Phishing :
+
+HOW?
+ Victim gets a fake email which looks legit contains malicious link/ attachment/ login > victim interacts >  attack performed  
+
+TACTICS !
+1.Click to reset password / forgot password? Click here
+2.Your account will be suspended within one business day. To stop suspension click here
+
+SOC Detection Indicators #
+1.Email from spoofed domain
+2.Similar looking domains(micros0ft.com)
+3.URL redirect chains
+4.Suspicious attachments(.zip, .html, .exe)
+5.SPF/DKIM/DMARC failure
+
+SPF, DKIM, DMARC are email authentication mechanisms implemented via standards(protocol-like specifications)
+Think of them as policies that mail servers follow. 
+
+
+SPF(SENDER POLICY FRAMEWORK) ::
+SPF is a method that checks whether the server sending an email is allowed to send emails for that domain.
+It does this by looking at a list of authorized servers stored in DNS.
+
+2. DKIM(DomainKeys Identified Mail) ::
+DKIM is a method where the sending domain digitally signs the email so the receiver can verify the message was not changed and truly came from that domain.It uses private key to sign and public key in DNS to verify.
+
+
+Analogy example of google:
+
+Google’s mail server prepares the email
+Google’s mail server computes a hash of parts of the email
+Google’s mail server signs that hash with Google’s private DKIM key
+ 
+Google seals it using its stamp (private key)
+Post office at your side sees stamp
+Post office checks official stamp sample registry (DNS)
+Confirms stamp is real
+
+Steps -->
+Mail server prepares email.
+Creates hash of email > Signs hash using private key > Adds DKIM-Signature header
+ Receiving mail server sees DKIM header.
+Reads selector + domain > Queries DNS > Downloads public key
+Recomputes hash > Uses public key to verify signature
+
+eg: DKIM-Signature: d=google.com; s=selector1; b=abc123... 
+d=domain that signed | s=selector (where public key lives) | b=signature >> This travels with the email.
+
+Match → DKIM pass
+Mismatch → DKIM fail
+
+
+*****
+When a domain such as Google sends an email to a user on Gmail or Outlook, Google’s mail server first generates a hash of selected parts of the message and then digitally signs that hash using Google’s private DKIM key. This signature, along with details about the signing domain and selector, is inserted into the email as a DKIM-Signature header. When the message reaches the receiving mail server, such as Gmail or Outlook, that server reads the DKIM header, queries the sender domain’s DNS to retrieve the corresponding public key, and uses it to verify the signature. If the verification succeeds, the receiving server confirms that the email genuinely originated from the claimed domain and that its contents were not modified during transit.
+
+
+DMARC(Domain-based Message Authentication, Reporting & Conformance) ::
+DMARC is an email authentication policy that builds on SPF and DKIM by allowing a domain owner to specify how receiving mail servers should handle messages that fail authentication checks, while also enforcing domain alignment and providing reporting about authentication results.
+
+DMARC is an email authentication policy framework that works on top of SPF and DKIM by evaluating their results and enforcing domain alignment between the visible sender address and the domains used during authentication. The domain owner publishes a DMARC record in DNS specifying how receiving mail servers should handle emails that fail these checks, such as monitoring only, quarantining to spam, or rejecting the message entirely, while also enabling reporting so domain owners can monitor authentication activity.
+
+if SPF passed(let visitors list with ID)
+if, DKIM passed(have sealed letter on them)
+DMARC(let the warden) checks, Does visitor identity match booking name?
+DMARC = Policy + Alignment 
+
+
+
+2.Spare Phishing :
+Targeted phishing against specific person or an org
+
+HOW?
+attacker researches through LinkedIn, company website, social media, employees
+
+
+TACTICS !
+Attacker approach as higher authority with urgency, also called BEC(Business Email Compromise)
+
+
+WHY DANGEROUS ?
+looks extremely legit, often bypass the spam files, causes high financial damage
+
+
+3.Whaling : In this case attacker directly targets the higher authority(CEO, CFO, DIRECTOR) with sae urgency
+
+
+4.Smishing & Vishing : phishing via SMS("click here" to update KYC) & phishing via voice/phone call(asking for OTPs)
+
+
+5.Pharming : it's an attack, where victim is redirected to the attacker's website, even if they click the legit website link. It happens in 2 ways -->
+
+DNS poisoning : DNS poisoning is an attack where false DNS information is inserted into a DNS resolver’s cache so that users are redirected to malicious websites instead of legitimate ones, even though they've clicked original link.
+
+all system under the DNS resolver will be effected. Even after,
+restart, proxy change, different browser -> if same resolver(DNS resolver is a server that receives domain name queries from clients and finds the corresponding IP address by querying other DNS servers.) it will keep poisoning 
+
+
+Hosts file modification : Hosts file modification is the act of adding, removing, or changing domain-to-IP mappings in a system’s local hosts file to influence how domain names are resolved.
+
+for example, malware will edit = c:\Windows\System32\drivers\etc\hosts -> file with
+ attacker.malicious.ip.address             www.your_legit_bank_website    | now user will redirect locally
+
+
+Pharming is dangerous because = no suspicious email/link, hard to detect
+
+
+SOC Detection Indicators #
+
+sudden DNS record changes
+suspicious DNS responses
+internal DNS anomalies
+multiple users resolving same domain to unusual ip
+host file modification alerts
+cert mismatch error
+
+Real Scenario !!
+
+Alert: multiple users accessing bank.com resolving foreign ip
+Investigation:
+check DNS logs
+compare with known legitimate ip
+check for DNS server compromise
+check endpoint  for hosts file tampering | Tampering = Changing something you weren’t supposed to change.
+
+
+
+Evil Twin Attack ::
+
+An evil twin attack is a wireless attack where an attacker creates a fake Wi-Fi access point that mimics a legitimate network to trick users into connecting, allowing interception or manipulation of their traffic.
+
+HOW ?
+attacker setup a rough AP with same SSID with the help of laptop and adapter. Let the actual SSID is "Paul_Brothers", attacker will create a access point(AP) with the name suppose "Paul_Brothers2.0" or "Paul_Brothers_Free"
+if victim connects, attacker can intercept the traffic and further exploit will be performed.
+this attack often common in airport, cafe, malls, 
+
+
+SOC Detection Indicators #
+
+Unauthorized access point detected
+Duplicate SSID detected
+ARP spoofing alerts
+Unusual DHCP server detected
+Network traffic interception patterns
+
+Enterprise SOC team uses :
+wireless Intrusion Detection Systems (WIDS)
+Network Access Control(NAC)
+Certificate-based WIFI auth(802.1x)
+
+
+SOCIAL ENGINEERING ::
+
+it exploits human vulnerabilities not technical vulnerabilities
+
+the terms that used to trick human brains are :
+
+Authority
+Urgency
+Fear
+Scarcity
+Reciprocity
+Familiarity & Trust
+
+
+Types ::
+
+pretexting : attacker creates fake scenarios | this is planned and well researched
+Baiting : attacker offers something tempting | curiosity + greed = compromise
+Watering whole attack : attacker compromised a website frequently visited by victim or a group, by injecting malware into that site
+
+
+SOC Detection Indicators #
+
+suspicious login after phishing
+VPN login from new location
+Email forwarding rules created
+MFA reset request
+multiple password reset attempt
+impossible travel login
+
+
+SOCIAL ENGINEERING IN INDIAN CONTEXT ::
+
+● Fake GST notices
+● Fake income tax emails
+● Fake courier delivery scams
+● KYC verification fraud
+● Bank OTP scams
+● Fake job offer scams
+
+● SOC alerts are related to --> Credential harvesting | OTP compromise | Account takeover
+
+How Organizations Defend ::
+● Security awareness training
+● Phishing simulation campaigns
+● Email filtering
+● MFA enforcement
+● Domain monitoring
+● Zero trust approach
+ 
